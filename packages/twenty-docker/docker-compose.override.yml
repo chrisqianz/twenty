@@ -1,0 +1,47 @@
+# 本机部署兜底，不改动上游 docker-compose.yml。
+#
+# 原因：基础 compose 用 `image: redis`（即 latest）。本机 Docker daemon 配了
+# registry-mirrors（USTC / 163 / baidu / 腾讯，均已停止对外服务），latest 被解析成
+# 2015-03-20 构建的 Redis 2.8.19 镜像：它没有 docker-entrypoint.sh，所以
+# command 里的 `--maxmemory-policy` 被当作可执行文件，容器起不来：
+#   OCI runtime create failed: exec: "--maxmemory-policy":
+#   executable file not found in $PATH
+#
+# 钉到本地已校验的 redis:7-alpine（Redis 7.4.10，2026-07-26 构建，entrypoint 正常），
+# noeviction 策略保留 —— BullMQ 要求 redis 不能开启淘汰。
+#
+# 另外把 ai-catalog.json 挂进本地存储根，让 AI 模型目录走部署级文件而不是
+# 镜像内置的 ai-providers.json —— 本地 vLLM 因此成为 catalog provider，不再受
+# 「自定义 AI 提供商 >25 席位需要 Organization key」的限制
+# （MAX_SEATS_WITHOUT_ENTERPRISE_KEY，AI_PROVIDERS 这条 DB 配置走的是自定义分支）。
+# catalog 是整体替换语义，所以文件里必须自带全部内置 provider，见 sync-ai-catalog.sh。
+services:
+  redis:
+    image: redis:7-alpine
+
+  # 首启时 entrypoint 要跑完建库 + 迁移 + cache:flush + cron:register，
+  # 本机弱 CPU（i5-10210U）实测耗时 ~180s，而 base 的 healthcheck 只有
+  # 5s × 20 次 ≈ 100s 容忍量，会被误判 unhealthy，连坐 worker 起不来
+  # （worker depends_on server healthy）。给足启动宽限期，不改变探针本身。
+  server:
+    healthcheck:
+      start_period: 300s
+      retries: 60
+    environment:
+      # 路径相对存储根（STORAGE_LOCAL_PATH，默认 .local-storage）；
+      # 给绝对路径会被 local driver 的 realpath 校验拒掉
+      AI_CATALOG_STORAGE_PATH: server/ai-catalog.json
+      # catalog 里的 {{LOCAL_LLM_API_KEY}} 模板由 ProviderConfigService
+      # 回落 process.env 解析，密钥值只留在 gitignored 的 .env
+      LOCAL_LLM_API_KEY: ${LOCAL_LLM_API_KEY}
+    volumes:
+      - ./ai-catalog.json:/app/packages/twenty-server/.local-storage/server/ai-catalog.json:ro
+
+  # worker 也要跑聊天压缩/摘要，拿不到同一份 catalog 就会在
+  # 后台任务里报 model not found
+  worker:
+    environment:
+      AI_CATALOG_STORAGE_PATH: server/ai-catalog.json
+      LOCAL_LLM_API_KEY: ${LOCAL_LLM_API_KEY}
+    volumes:
+      - ./ai-catalog.json:/app/packages/twenty-server/.local-storage/server/ai-catalog.json:ro

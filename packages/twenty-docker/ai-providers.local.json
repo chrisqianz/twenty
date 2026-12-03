@@ -1,0 +1,36 @@
+{
+  "local-llm": {
+    "npm": "@ai-sdk/openai-compatible",
+    "label": "local-llm",
+    "apiKey": "{{LOCAL_LLM_API_KEY}}",
+    "baseUrl": "http://192.168.124.39:1919/v1",
+    "models": [
+      {
+        "name": "Qwen3.8-Flash-Next-NVFP4",
+        "label": "Qwen3.8 Flash Next (Local)",
+        "description": "本地 vLLM · http://192.168.124.39:1919/v1 · 思考默认开启(efforts 由服务端控制)",
+        "maxOutputTokens": 16384,
+        "contextWindowTokens": 131072,
+        "inputCostPerMillionTokens": 0,
+        "outputCostPerMillionTokens": 0
+      },
+      {
+        "name": "GPt-OSS-120B",
+        "label": "GPt-OSS-120B",
+        "supportsReasoning": true,
+        "contextWindowTokens": 128000,
+        "inputCostPerMillionTokens": 0,
+        "outputCostPerMillionTokens": 0
+      },
+      {
+        "name": "Qwen3.8-Flash-Next-FP4-Local",
+        "label": "Qwen3.8-Flash-Next-FP4-Local",
+        "description": "自动发现 · http://192.168.124.39:1919/v1",
+        "contextWindowTokens": 262144,
+        "maxOutputTokens": 16384,
+        "inputCostPerMillionTokens": 0,
+        "outputCostPerMillionTokens": 0
+      }
+    ]
+  }
+}
