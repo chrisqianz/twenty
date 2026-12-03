@@ -69,8 +69,22 @@ export class ImapSmtpCalDavApiService {
     workspaceId: string;
     connectionParameters: PlaintextImapSmtpCaldavParams;
     existingAccount?: ConnectedAccountEntity | null;
+    // Exchange reuses this path (credential storage + channel creation + folder
+    // sync) and only differs by provider; EWS calendar needs a channel without
+    // any CALDAV parameters.
+    provider?: ConnectedAccountProvider;
+    createCalendarChannel?: boolean;
+    // headless provisioning has no settings step to flip the channel out of
+    // PENDING_CONFIGURATION, which cron skips forever
+    skipChannelConfiguration?: boolean;
   }): Promise<string> {
     const { handle, workspaceId, userWorkspaceId } = input;
+    const provider =
+      input.provider ?? ConnectedAccountProvider.IMAP_SMTP_CALDAV;
+    const mailEnabled = isDefined(input.connectionParameters.IMAP);
+    const calendarEnabled =
+      isDefined(input.connectionParameters.CALDAV) ||
+      input.createCalendarChannel === true;
 
     const userWorkspace = await this.userWorkspaceRepository.findOne({
       where: { id: userWorkspaceId, workspaceId },
@@ -89,7 +103,7 @@ export class ImapSmtpCalDavApiService {
           handle,
           userWorkspaceId,
           workspaceId,
-          provider: ConnectedAccountProvider.IMAP_SMTP_CALDAV,
+          provider,
         },
       }));
 
@@ -109,12 +123,10 @@ export class ImapSmtpCalDavApiService {
       : null;
 
     const shouldCreateMessageChannel =
-      !isDefined(existingMessageChannel) &&
-      Boolean(input.connectionParameters.IMAP);
+      !isDefined(existingMessageChannel) && mailEnabled;
 
     const shouldCreateCalendarChannel =
-      !isDefined(existingCalendarChannel) &&
-      Boolean(input.connectionParameters.CALDAV);
+      !isDefined(existingCalendarChannel) && calendarEnabled;
 
     await this.connectedAccountRepository.manager.transaction(
       async (transactionManager: EntityManager) => {
@@ -129,7 +141,7 @@ export class ImapSmtpCalDavApiService {
         await transactionManager.getRepository(ConnectedAccountEntity).save({
           id: newOrExistingAccountId,
           handle,
-          provider: ConnectedAccountProvider.IMAP_SMTP_CALDAV,
+          provider,
           connectionParameters: encryptedConnectionParameters,
           userWorkspaceId,
           workspaceId,
@@ -143,6 +155,7 @@ export class ImapSmtpCalDavApiService {
             workspaceId,
             connectedAccountId: newOrExistingAccountId,
             handle,
+            skipMessageChannelConfiguration: input.skipChannelConfiguration,
             transactionManager,
           });
         }
@@ -152,15 +165,12 @@ export class ImapSmtpCalDavApiService {
             workspaceId,
             connectedAccountId: newOrExistingAccountId,
             handle,
+            skipMessageChannelConfiguration: input.skipChannelConfiguration,
             transactionManager,
           });
         }
 
-        if (
-          wasArchived &&
-          isDefined(existingMessageChannel) &&
-          isDefined(input.connectionParameters.IMAP)
-        ) {
+        if (wasArchived && isDefined(existingMessageChannel) && mailEnabled) {
           await transactionManager
             .getRepository(MessageChannelEntity)
             .update(
@@ -172,7 +182,7 @@ export class ImapSmtpCalDavApiService {
         if (
           wasArchived &&
           isDefined(existingCalendarChannel) &&
-          isDefined(input.connectionParameters.CALDAV)
+          calendarEnabled
         ) {
           await transactionManager
             .getRepository(CalendarChannelEntity)
@@ -221,7 +231,7 @@ export class ImapSmtpCalDavApiService {
 
     if (
       isDefined(existingMessageChannel) &&
-      isDefined(input.connectionParameters.IMAP) &&
+      mailEnabled &&
       existingMessageChannel.syncStage !==
         MessageChannelSyncStage.PENDING_CONFIGURATION
     ) {
@@ -242,7 +252,7 @@ export class ImapSmtpCalDavApiService {
 
     if (
       isDefined(existingCalendarChannel) &&
-      isDefined(input.connectionParameters.CALDAV) &&
+      calendarEnabled &&
       existingCalendarChannel.syncStage !==
         CalendarChannelSyncStage.PENDING_CONFIGURATION
     ) {

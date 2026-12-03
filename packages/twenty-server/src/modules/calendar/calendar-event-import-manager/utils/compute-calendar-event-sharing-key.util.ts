@@ -19,6 +19,7 @@ export const computeCalendarEventSharingKey = ({
     case ConnectedAccountProvider.MICROSOFT:
       return isNonEmptyString(iCalUid) ? iCalUid : undefined;
     case ConnectedAccountProvider.IMAP_SMTP_CALDAV:
+    case ConnectedAccountProvider.EXCHANGE:
     case ConnectedAccountProvider.OIDC:
     case ConnectedAccountProvider.SAML:
     case ConnectedAccountProvider.EMAIL_GROUP:

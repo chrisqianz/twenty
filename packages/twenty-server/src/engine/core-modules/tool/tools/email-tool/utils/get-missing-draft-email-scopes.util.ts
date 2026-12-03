@@ -25,6 +25,7 @@ export const getMissingDraftEmailScopes = (connectedAccount: {
     }
     // Non-OAuth providers do not rely on OAuth scopes to draft emails.
     case ConnectedAccountProvider.IMAP_SMTP_CALDAV:
+    case ConnectedAccountProvider.EXCHANGE:
     case ConnectedAccountProvider.EMAIL_GROUP:
     case ConnectedAccountProvider.APP:
     case ConnectedAccountProvider.OIDC:

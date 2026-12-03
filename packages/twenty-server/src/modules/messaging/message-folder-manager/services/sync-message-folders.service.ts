@@ -20,6 +20,7 @@ import { ConnectedAccountEntity } from 'src/engine/metadata-modules/connected-ac
 import { GmailGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/gmail/services/gmail-get-all-folders.service';
 import { ImapGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/imap/services/imap-get-all-folders.service';
 import { MicrosoftGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/microsoft/services/microsoft-get-all-folders.service';
+import { ExchangeGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/exchange/services/exchange-get-all-folders.service';
 import { computeFolderIdsToDelete } from 'src/modules/messaging/message-folder-manager/utils/compute-folder-ids-to-delete.util';
 import { computeFoldersToCreate } from 'src/modules/messaging/message-folder-manager/utils/compute-folders-to-create.util';
 import { computeFoldersToUpdate } from 'src/modules/messaging/message-folder-manager/utils/compute-folders-to-update.util';
@@ -37,6 +38,7 @@ export class SyncMessageFoldersService {
     private readonly gmailGetAllFoldersService: GmailGetAllFoldersService,
     private readonly microsoftGetAllFoldersService: MicrosoftGetAllFoldersService,
     private readonly imapGetAllFoldersService: ImapGetAllFoldersService,
+    private readonly exchangeGetAllFoldersService: ExchangeGetAllFoldersService,
   ) {}
 
   async syncMessageFolders({
@@ -105,6 +107,12 @@ export class SyncMessageFoldersService {
         );
       case ConnectedAccountProvider.IMAP_SMTP_CALDAV:
         return this.imapGetAllFoldersService.getAllMessageFolders(
+          connectedAccount,
+          messageChannel,
+          existingFolders,
+        );
+      case ConnectedAccountProvider.EXCHANGE:
+        return this.exchangeGetAllFoldersService.getAllMessageFolders(
           connectedAccount,
           messageChannel,
           existingFolders,

@@ -25,6 +25,7 @@ import { MessagingOngoingStaleCronJob } from 'src/modules/messaging/message-impo
 import { MessagingRelaunchFailedMessageChannelsCronJob } from 'src/modules/messaging/message-import-manager/crons/jobs/messaging-relaunch-failed-message-channels.cron.job';
 import { MessagingGmailDriverModule } from 'src/modules/messaging/message-import-manager/drivers/gmail/messaging-gmail-driver.module';
 import { MessagingIMAPDriverModule } from 'src/modules/messaging/message-import-manager/drivers/imap/messaging-imap-driver.module';
+import { MessagingExchangeDriverModule } from 'src/modules/messaging/message-import-manager/drivers/exchange/messaging-exchange-driver.module';
 import { MessagingInboundEmailDriverModule } from 'src/modules/messaging/message-import-manager/drivers/inbound-email/messaging-inbound-email-driver.module';
 import { InboundEmailImportService } from 'src/modules/messaging/message-import-manager/drivers/inbound-email/services/inbound-email-import.service';
 import { MessagingMicrosoftDriverModule } from 'src/modules/messaging/message-import-manager/drivers/microsoft/messaging-microsoft-driver.module';
@@ -62,6 +63,7 @@ import { BlocklistRepository } from 'src/modules/blocklist/repositories/blocklis
     FilesFieldModule,
     MessagingGmailDriverModule,
     MessagingMicrosoftDriverModule,
+    MessagingExchangeDriverModule,
     MessagingIMAPDriverModule,
     MessagingInboundEmailDriverModule,
     MessagingRemoteAttachmentModule,

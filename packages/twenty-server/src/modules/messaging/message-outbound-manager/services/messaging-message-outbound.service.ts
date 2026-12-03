@@ -45,6 +45,7 @@ export class MessagingMessageOutboundService {
           sendMessageInput,
           connectedAccount,
         );
+      case ConnectedAccountProvider.EXCHANGE:
       case ConnectedAccountProvider.OIDC:
       case ConnectedAccountProvider.SAML:
       case ConnectedAccountProvider.APP:
@@ -80,6 +81,7 @@ export class MessagingMessageOutboundService {
           connectedAccount,
         );
       case ConnectedAccountProvider.EMAIL_GROUP:
+      case ConnectedAccountProvider.EXCHANGE:
       case ConnectedAccountProvider.OIDC:
       case ConnectedAccountProvider.SAML:
       case ConnectedAccountProvider.APP:
@@ -119,6 +121,7 @@ export class MessagingMessageOutboundService {
           connectedAccount,
         );
       case ConnectedAccountProvider.EMAIL_GROUP:
+      case ConnectedAccountProvider.EXCHANGE:
       case ConnectedAccountProvider.OIDC:
       case ConnectedAccountProvider.SAML:
       case ConnectedAccountProvider.APP:

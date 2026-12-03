@@ -246,6 +246,7 @@ export class ConnectedAccountRefreshTokensService {
         return isBefore(now, accessTokenRefreshAt);
       }
       case ConnectedAccountProvider.IMAP_SMTP_CALDAV:
+      case ConnectedAccountProvider.EXCHANGE:
       case ConnectedAccountProvider.OIDC:
       case ConnectedAccountProvider.SAML:
       case ConnectedAccountProvider.EMAIL_GROUP:
@@ -279,6 +280,7 @@ export class ConnectedAccountRefreshTokensService {
             refreshToken,
           );
         case ConnectedAccountProvider.IMAP_SMTP_CALDAV:
+        case ConnectedAccountProvider.EXCHANGE:
         case ConnectedAccountProvider.OIDC:
         case ConnectedAccountProvider.SAML:
         case ConnectedAccountProvider.EMAIL_GROUP:

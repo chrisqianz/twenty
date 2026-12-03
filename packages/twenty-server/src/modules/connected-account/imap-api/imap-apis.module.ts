@@ -10,6 +10,7 @@ import { ConnectedAccountTokenEncryptionModule } from 'src/engine/metadata-modul
 import { MessageChannelEntity } from 'src/engine/metadata-modules/message-channel/entities/message-channel.entity';
 import { CalendarCommonModule } from 'src/modules/calendar/common/calendar-common.module';
 import { ConnectedAccountModule } from 'src/modules/connected-account/connected-account.module';
+import { ConnectExchangeAccountCommand } from 'src/modules/connected-account/imap-api/commands/connect-exchange-account.command';
 import { ImapSmtpCalDavApiService } from 'src/modules/connected-account/services/imap-smtp-caldav-apis.service';
 import { MessagingCommonModule } from 'src/modules/messaging/common/messaging-common.module';
 import { MessagingFolderSyncManagerModule } from 'src/modules/messaging/message-folder-manager/messaging-folder-sync-manager.module';
@@ -30,7 +31,7 @@ import { MessagingFolderSyncManagerModule } from 'src/modules/messaging/message-
     MessagingCommonModule,
     MessagingFolderSyncManagerModule,
   ],
-  providers: [ImapSmtpCalDavApiService],
+  providers: [ImapSmtpCalDavApiService, ConnectExchangeAccountCommand],
   exports: [ImapSmtpCalDavApiService],
 })
 export class IMAPAPIsModule {}

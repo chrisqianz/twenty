@@ -25,6 +25,7 @@ import { MESSAGE_ATTACHMENT_FETCH_RATE_LIMIT_MAX } from 'src/modules/messaging/m
 import { MESSAGE_ATTACHMENT_FETCH_RATE_LIMIT_WINDOW_MS } from 'src/modules/messaging/message-import-manager/constants/message-attachment-fetch-rate-limit-window-ms.constant';
 import { GmailFetchMessageAttachmentService } from 'src/modules/messaging/message-import-manager/drivers/gmail/services/gmail-fetch-message-attachment.service';
 import { ImapFetchMessageAttachmentService } from 'src/modules/messaging/message-import-manager/drivers/imap/services/imap-fetch-message-attachment.service';
+import { ExchangeFetchMessageAttachmentService } from 'src/modules/messaging/message-import-manager/drivers/exchange/services/exchange-fetch-message-attachment.service';
 import { MicrosoftFetchMessageAttachmentService } from 'src/modules/messaging/message-import-manager/drivers/microsoft/services/microsoft-fetch-message-attachment.service';
 import { type FetchMessageAttachmentParams } from 'src/modules/messaging/message-import-manager/types/fetch-message-attachment-params.type';
 
@@ -41,6 +42,7 @@ export class MessagingRemoteAttachmentService
     private readonly gmailFetchMessageAttachmentService: GmailFetchMessageAttachmentService,
     private readonly microsoftFetchMessageAttachmentService: MicrosoftFetchMessageAttachmentService,
     private readonly imapFetchMessageAttachmentService: ImapFetchMessageAttachmentService,
+    private readonly exchangeFetchMessageAttachmentService: ExchangeFetchMessageAttachmentService,
   ) {}
 
   onModuleInit(): void {
@@ -170,6 +172,10 @@ export class MessagingRemoteAttachmentService
         );
       case ConnectedAccountProvider.IMAP_SMTP_CALDAV:
         return this.imapFetchMessageAttachmentService.fetchMessageAttachment(
+          params,
+        );
+      case ConnectedAccountProvider.EXCHANGE:
+        return this.exchangeFetchMessageAttachmentService.fetchMessageAttachment(
           params,
         );
       case ConnectedAccountProvider.OIDC:

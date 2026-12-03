@@ -22,6 +22,7 @@ import { CalendarEventsImportCronJob } from 'src/modules/calendar/calendar-event
 import { CalendarOngoingStaleCronJob } from 'src/modules/calendar/calendar-event-import-manager/crons/jobs/calendar-ongoing-stale.cron.job';
 import { CalendarRelaunchFailedCalendarChannelsCronJob } from 'src/modules/calendar/calendar-event-import-manager/crons/jobs/calendar-relaunch-failed-calendar-channels.cron.job';
 import { CalDavDriverModule } from 'src/modules/calendar/calendar-event-import-manager/drivers/caldav/caldav-driver.module';
+import { ExchangeCalendarDriverModule } from 'src/modules/calendar/calendar-event-import-manager/drivers/exchange/exchange-calendar-driver.module';
 import { GoogleCalendarDriverModule } from 'src/modules/calendar/calendar-event-import-manager/drivers/google-calendar/google-calendar-driver.module';
 import { MicrosoftCalendarDriverModule } from 'src/modules/calendar/calendar-event-import-manager/drivers/microsoft-calendar/microsoft-calendar-driver.module';
 import { CalendarEventListFetchJob } from 'src/modules/calendar/calendar-event-import-manager/jobs/calendar-event-list-fetch.job';
@@ -54,6 +55,7 @@ import { BlocklistRepository } from 'src/modules/blocklist/repositories/blocklis
     GoogleCalendarDriverModule,
     CalDavDriverModule,
     MicrosoftCalendarDriverModule,
+    ExchangeCalendarDriverModule,
     EmailAliasManagerModule,
     FeatureFlagModule,
     PendingWakeUpModule,

@@ -7,8 +7,10 @@ import { GmailFoldersErrorHandlerService } from 'src/modules/messaging/message-f
 import { GmailGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/gmail/services/gmail-get-all-folders.service';
 import { ImapGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/imap/services/imap-get-all-folders.service';
 import { MicrosoftGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/microsoft/services/microsoft-get-all-folders.service';
+import { ExchangeGetAllFoldersService } from 'src/modules/messaging/message-folder-manager/drivers/exchange/services/exchange-get-all-folders.service';
 import { SyncMessageFoldersService } from 'src/modules/messaging/message-folder-manager/services/sync-message-folders.service';
 import { MessagingIMAPDriverModule } from 'src/modules/messaging/message-import-manager/drivers/imap/messaging-imap-driver.module';
+import { MessagingExchangeDriverModule } from 'src/modules/messaging/message-import-manager/drivers/exchange/messaging-exchange-driver.module';
 import { MessagingMicrosoftDriverModule } from 'src/modules/messaging/message-import-manager/drivers/microsoft/messaging-microsoft-driver.module';
 import { provideWorkspaceScopedRepository } from 'src/engine/twenty-orm/workspace-scoped-repository/provide-workspace-scoped-repository';
 
@@ -18,6 +20,7 @@ import { provideWorkspaceScopedRepository } from 'src/engine/twenty-orm/workspac
     OAuth2ClientManagerModule,
     MessagingMicrosoftDriverModule,
     MessagingIMAPDriverModule,
+    MessagingExchangeDriverModule,
   ],
   providers: [
     SyncMessageFoldersService,
@@ -25,6 +28,7 @@ import { provideWorkspaceScopedRepository } from 'src/engine/twenty-orm/workspac
     GmailFoldersErrorHandlerService,
     ImapGetAllFoldersService,
     MicrosoftGetAllFoldersService,
+    ExchangeGetAllFoldersService,
     provideWorkspaceScopedRepository(MessageFolderEntity),
   ],
   exports: [SyncMessageFoldersService],

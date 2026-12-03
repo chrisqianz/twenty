@@ -7,6 +7,7 @@ import { MessageChannelEntity } from 'src/engine/metadata-modules/message-channe
 import { provideWorkspaceScopedRepository } from 'src/engine/twenty-orm/workspace-scoped-repository/provide-workspace-scoped-repository';
 import { MessagingGmailDriverModule } from 'src/modules/messaging/message-import-manager/drivers/gmail/messaging-gmail-driver.module';
 import { MessagingIMAPDriverModule } from 'src/modules/messaging/message-import-manager/drivers/imap/messaging-imap-driver.module';
+import { MessagingExchangeDriverModule } from 'src/modules/messaging/message-import-manager/drivers/exchange/messaging-exchange-driver.module';
 import { MessagingMicrosoftDriverModule } from 'src/modules/messaging/message-import-manager/drivers/microsoft/messaging-microsoft-driver.module';
 import { MessagingRemoteAttachmentService } from 'src/modules/messaging/message-import-manager/services/messaging-remote-attachment.service';
 
@@ -17,6 +18,7 @@ import { MessagingRemoteAttachmentService } from 'src/modules/messaging/message-
     MessagingGmailDriverModule,
     MessagingMicrosoftDriverModule,
     MessagingIMAPDriverModule,
+    MessagingExchangeDriverModule,
     TypeOrmModule.forFeature([MessageChannelEntity]),
   ],
   providers: [

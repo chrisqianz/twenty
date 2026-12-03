@@ -36,6 +36,10 @@ const FOLDER_REGEX_PATTERNS: Record<StandardFolder, string[]> = {
     '받은편지함',
     '수신함',
     '받은메일',
+    // ZH
+    '收件箱',
+    '收信箱',
+    '收件夹',
     // JA
     '受信トレイ',
     '受信箱',
@@ -55,6 +59,8 @@ const FOLDER_REGEX_PATTERNS: Record<StandardFolder, string[]> = {
     // EN
     'drafts?',
     'draft[\\s_-]?(items|mail|messages|elements)?',
+    // ZH
+    '草稿',
     // FR
     'brouillons?',
     '[ée]l[ée]ments[\\s_-]?brouillons?',
@@ -105,6 +111,9 @@ const FOLDER_REGEX_PATTERNS: Record<StandardFolder, string[]> = {
     'inviati',
     // KO
     '보낸편지함',
+    // ZH
+    '已发送',
+    '已发邮件',
     // JA
     '送信済みメール',
     '送信済み',
@@ -146,6 +155,10 @@ const FOLDER_REGEX_PATTERNS: Record<StandardFolder, string[]> = {
     // KO
     '휴지통',
     '삭제된편지함',
+    // ZH
+    '已删除',
+    '删除的邮件',
+    '回收站',
     // JA
     'ごみ箱',
     '削除済み',
@@ -202,6 +215,8 @@ const FOLDER_REGEX_PATTERNS: Record<StandardFolder, string[]> = {
     'мусор',
     // GMAIL
     '\\[gmail\\][\\/]+spam',
+    // ZH
+    '垃圾邮件',
   ],
 };
 

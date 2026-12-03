@@ -62,6 +62,10 @@ export class RecentMessagesService {
           messageFolders,
           maxCount,
         });
+      case ConnectedAccountProvider.EXCHANGE:
+        // EWS has no cheap "recent ids" call and onboarding must not fail for
+        // a provider whose regular sync still runs; skip the preview here.
+        return [];
       default:
         throw new MessageImportDriverException(
           `Provider ${connectedAccount.provider} is not supported`,

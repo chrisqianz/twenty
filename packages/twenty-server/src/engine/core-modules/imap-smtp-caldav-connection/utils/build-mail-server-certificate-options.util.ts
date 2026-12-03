@@ -2,7 +2,7 @@ import { isIP } from 'net';
 
 import { normalizeAllowedInternalHost } from 'src/engine/core-modules/secure-http-client/utils/normalize-allowed-internal-host.util';
 
-type MailServerCertificateOptions = {
+export type MailServerCertificateOptions = {
   rejectUnauthorized: boolean;
   servername?: string;
 };

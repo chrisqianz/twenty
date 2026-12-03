@@ -447,4 +447,40 @@ describe('getStandardFolderByRegex', () => {
       testFolderMatches(gmailVariants, StandardFolder.JUNK);
     });
   });
+
+  // Exchange localizes well-known folder names, and an EWS mailbox only tells
+  // sent apart from inbox through the display name
+  describe('Chinese variants', () => {
+    it('matches Simplified Chinese inbox', () => {
+      testFolderMatches(['收件箱', '收信箱', '收件夹'], StandardFolder.INBOX);
+    });
+
+    it('matches Simplified Chinese drafts', () => {
+      testFolderMatches(['草稿', '草稿箱'], StandardFolder.DRAFTS);
+    });
+
+    it('matches Simplified Chinese sent', () => {
+      testFolderMatches(
+        ['已发送邮件', '已发送', '已发邮件'],
+        StandardFolder.SENT,
+      );
+    });
+
+    it('matches Simplified Chinese trash', () => {
+      testFolderMatches(
+        ['已删除邮件', '已删除', '回收站'],
+        StandardFolder.TRASH,
+      );
+    });
+
+    it('matches Simplified Chinese junk', () => {
+      testFolderMatches(['垃圾邮件'], StandardFolder.JUNK);
+    });
+
+    it('does not read sent out of the trash folder', () => {
+      expect(getStandardFolderByRegex('已删除邮件')).not.toBe(
+        StandardFolder.SENT,
+      );
+    });
+  });
 });

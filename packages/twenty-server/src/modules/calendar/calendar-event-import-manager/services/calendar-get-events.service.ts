@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { ConnectedAccountProvider } from 'twenty-shared/types';
 
 import { CalDavGetEventsService } from 'src/modules/calendar/calendar-event-import-manager/drivers/caldav/services/caldav-get-events.service';
+import { ExchangeCalendarGetEventsService } from 'src/modules/calendar/calendar-event-import-manager/drivers/exchange/services/exchange-calendar-get-events.service';
 import { GoogleCalendarGetEventsService } from 'src/modules/calendar/calendar-event-import-manager/drivers/google-calendar/services/google-calendar-get-events.service';
 import { MicrosoftCalendarGetEventsService } from 'src/modules/calendar/calendar-event-import-manager/drivers/microsoft-calendar/services/microsoft-calendar-get-events.service';
 import {
@@ -24,6 +25,7 @@ export class CalendarGetCalendarEventsService {
     private readonly googleCalendarGetEventsService: GoogleCalendarGetEventsService,
     private readonly microsoftCalendarGetEventsService: MicrosoftCalendarGetEventsService,
     private readonly caldavCalendarGetEventsService: CalDavGetEventsService,
+    private readonly exchangeCalendarGetEventsService: ExchangeCalendarGetEventsService,
   ) {}
 
   public async getCalendarEvents({
@@ -60,6 +62,12 @@ export class CalendarGetCalendarEventsService {
         return this.caldavCalendarGetEventsService.getCalendarEvents(
           connectedAccount.id,
           syncCursor,
+        );
+      case ConnectedAccountProvider.EXCHANGE:
+        return this.exchangeCalendarGetEventsService.getCalendarEvents(
+          connectedAccount,
+          syncCursor,
+          recurringEventHorizon,
         );
       default:
         throw new CalendarEventImportException(
